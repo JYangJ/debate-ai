@@ -97,8 +97,8 @@ def get_session_history(session_id: str):
 # 3. 홈 화면 배포용 : HTML 파일 자체 반환 API
 @app.get("/", response_class=HTMLResponse)
 def read_root():
-    # frontend 폴더 안에 있는 index.html 파일을 읽어서 웹 브라우저에 그대로 띄워줍니다.
-    html_path = os.path.join(os.path.dirname(__file__), "../frontend/index.html")
+    # 이제 같은 backend 폴더 안에 있으므로 경로가 매우 단순해집니다.
+    html_path = os.path.join(os.path.dirname(__file__), "index.html")
     with open(html_path, "r", encoding="utf-8") as f:
         return f.read()
 
